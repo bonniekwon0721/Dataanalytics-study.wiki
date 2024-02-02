@@ -9,19 +9,19 @@
 **; 뜻**
 이 명령을 즉시 실행해줘
 
-# 데이터베이스 생성)
+### 데이터베이스 생성
 create
 
-# 유저 생성)
+### 유저 생성
 create user
 
-# 사용자에게 데이터베이스 권한 부여)
+### 사용자에게 데이터베이스 권한 부여
 grant all on dbname.* to ‘user’@’%’;
 
-# 테이블 생성) - 항상 데이터베이스부터 만들고 들어간 후 시작
+### 테이블 생성 - 항상 데이터베이스부터 만들고 들어간 후 시작
 create database 000 default character set utf8mb4;
 
-# 테이블변경) 
+### 테이블변경
 * 이름변경 rename
 * 열추가 add column
 * 문자타입 변경 modify coulmn
