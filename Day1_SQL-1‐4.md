@@ -35,4 +35,7 @@ create database 000 default character set utf8mb4;
 * 내용변경+특정조건 update 000 set age=23 where name=’권다영’);
 * 삭제+특정조건 delete from 000 where name=’권다영’;
 
-제로베이스 데이터 분석 스쿨
+
+***
+
+_Studid from 제로베이스 데이터 분석 스쿨_
