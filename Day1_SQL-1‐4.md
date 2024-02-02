@@ -1,0 +1,30 @@
+Database란? 여러 사람이 공유하여 사용할 목적으로 체계화해 통합, 관리하는 데이터의 집합체
+DBMS란? 사용자와 데이터베이스 사이에서 사용자의 요구에 따라 정보를 생성해주고 데이터베이스를 관리해주는 소프트웨어
+관계형데이터베이스란? 서로간에 관계가 있는 데이터 테이블들을 모아둔 데이터 저장공간
+SQL이란? 데이터베이스에서 데이터를 정의,조작,제어하기 위해 사용하는 언어
+
+; 뜻 - 이 명령을 즉시 실행해줘
+
+데이터베이스 생성)
+create
+
+유저 생성)
+create user
+
+사용자에게 데이터베이스 권한 부여)
+grant all on dbname.* to ‘user’@’%’;
+
+테이블 생성) - 항상 데이터베이스부터 만들고 들어간 후 시작
+create database 000 default character set utf8mb4;
+
+테이블변경) 
+이름변경 rename
+열추가 add column
+문자타입 변경 modify coulmn
+열이름변경 change column
+열삭제 drop column
+내용삽입 insert into 000 values(1, ‘권다영’, 33, ‘F’);
+내용변경+특정조건 update 000 set age=23 where name=’권다영’);
+삭제+특정조건 delete from 000 where name=’권다영’;
+
+제로베이스 데이터 분석 스쿨
