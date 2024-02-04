@@ -55,10 +55,32 @@
 > >INNER JOIN tableB
 > >ON tableA.column = tableB.column
 > >where conditions;
-> * FULL OUTER JOIN : 테이블의 모든 부분이 결합 >> mysqul에서는 지원을 하지 않음으로 LEFT JOIN + UNION + RIGHT JOIN으로 사용할 수 있음.
 > * LEFT JOIN : 공통된 부분 + left 테이블 only 도 결합
+> >select column1, colum2,…
+> >from tableA
+> >LEFT JOIN tableB
+> >ON tableA.column = tableB.column
+> >where conditions;
 > * RIGHT JOIN : 공통된 부분 + right 테이블 only 도 결합
+> >select column1, colum2,…
+> >from tableA
+> >RIGHT JOIN tableB
+> >ON tableA.column = tableB.column
+> >where conditions;
+> * FULL OUTER JOIN : 테이블의 모든 부분이 결합 >> mysqul에서는 지원을 하지 않음으로 LEFT JOIN + UNION + RIGHT JOIN으로 사용할 수 있음.
+>select column1, colum2,…
+>from tableA
+> >LEFT JOIN tableB
+> >ON tableA.column = tableB.column
+> >UNION
+> >select column1, colum2,…
+> >from tableA
+> >RIGHT JOIN tableB
+> >ON tableA.column = tableB.column
 > * SELF JOIN : 열 데이터 여러 테이블에서 가져올 수 있음
+> >SELECT column1, column2,…
+> >FROM tableA, tableB,…
+> >WHERE conditions;
 
 
 ***
