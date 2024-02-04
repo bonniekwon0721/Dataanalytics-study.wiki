@@ -31,8 +31,9 @@
 > > 새로고침 `flush privilges;`
 
 ### 사용자에게 데이터베이스 권한 부여 혹은 제거
-> `grant all on dbname.* to ‘user’@’%’;`
-> `revoke all on dbname.* from 'user'@'%';`
+> * `grant all on dbname.* to ‘user’@’%’;`
+> * `revoke all on dbname.* from 'user'@'%';`
+> * 권한 확인: show grants for 'user'@'%';
 
 ### 테이블 생성 - 항상 데이터베이스부터 만들고 들어간 후 시작
 > `create database zerobase default character set utf8mb4;`
