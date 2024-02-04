@@ -47,6 +47,7 @@
 > * 내용삽입 `insert into 000 values(1, ‘권다영’, 33, ‘F’);`
 > * 내용변경+특정조건 `update 000 set age=23 where name=’권다영’);`
 > * 삭제+특정조건 `delete from 000 where name=’권다영’;`
+> * 테이블 남기고 안에 내용 삭제 delete from tablename;
 
 
 ***
