@@ -22,7 +22,13 @@
 > create
 
 ### 유저 생성
-> create user
+> `create user ‘000’@’%’ identified by ‘PW’;`
+> `create user ‘000’@’localhost’ identified by ‘PW’;`
+> `select host, user from user;`
+> `drop user ‘000’@’%’`
+> `drop user’000’@’localhost’`
+> > host - 위치라고 생각하면 됨.
+> > 새로고침 `flush privilges;`
 
 ### 사용자에게 데이터베이스 권한 부여 혹은 제거
 > `grant all on dbname.* to ‘user’@’%’;`
