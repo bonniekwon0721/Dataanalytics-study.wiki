@@ -25,21 +25,21 @@
 > create user
 
 ### 사용자에게 데이터베이스 권한 부여 혹은 제거
-> grant all on dbname.* to ‘user’@’%’;
-> revoke all on dbname.* from 'user'@'%';
+> `grant all on dbname.* to ‘user’@’%’;`
+> `revoke all on dbname.* from 'user'@'%';`
 
 ### 테이블 생성 - 항상 데이터베이스부터 만들고 들어간 후 시작
-> create database 000 default character set utf8mb4;
+> `create database 000 default character set utf8mb4;`
 
 ### 테이블변경
-> * 이름변경 rename
-> * 열추가 add column
-> * 문자타입 변경 modify coulmn
-> * 열이름변경 change column
-> * 열삭제 drop column
-> * 내용삽입 insert into 000 values(1, ‘권다영’, 33, ‘F’);
-> * 내용변경+특정조건 update 000 set age=23 where name=’권다영’);
-> * 삭제+특정조건 delete from 000 where name=’권다영’;
+> * 이름변경 `alter table 000 rename xxxx;`
+> * 열추가 `alter table xxx add column uuu 문자타입;`
+> * 문자타입 변경 `alter table xxx modify coulmn uuu 문자타입;`
+> * 열이름변경 `alter table xxx change column uuu yyyy 문자타입;`
+> * 열삭제 `alter table xxx drop column yyyy 문자타입;`
+> * 내용삽입 `insert into 000 values(1, ‘권다영’, 33, ‘F’);`
+> * 내용변경+특정조건 `update 000 set age=23 where name=’권다영’);`
+> * 삭제+특정조건 `delete from 000 where name=’권다영’;`
 
 
 ***
