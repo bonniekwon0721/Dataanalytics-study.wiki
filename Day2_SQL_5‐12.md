@@ -39,48 +39,22 @@
 # **UNION (수직 결합)**
 > * 여러 개의 SQL문을 합쳐서 하나의 SQL 문으로 만들어주는 방법 *(주의. 칼럼의 개수는 같아야 함)*
 > * UNION: 중복된 값을 제거하여 알려준다.
-> >select column1, column2… from test1
-> >UNION
-> >select column1, column2… from test1
+`select column1, column2… from test1 UNION select column1, column2… from test1`
 > * UNION ALL: 중복된 값도 모두 보여준다.
-> >select column1, column2… from test1
-> >UNION ALL
-> >select column1, column2… from test1
+`select column1, column2… from test1 UNION ALL select column1, column2… from test1`
 
 # **JOIN (수평 결합)**
 > * 두 개 이상의 테이블을 결합하는 것
 > * INNER JOIN : 테이블의 공통된 부분만 결합
-> >select column1, colum2,…
-> >from tableA
-> >INNER JOIN tableB
-> >ON tableA.column = tableB.column
-> >where conditions;
+`select column1, colum2,… from tableA INNER JOIN tableB ON tableA.column = tableB.column where conditions;`
 > * LEFT JOIN : 공통된 부분 + left 테이블 only 도 결합
-> >select column1, colum2,…
-> >from tableA
-> >LEFT JOIN tableB
-> >ON tableA.column = tableB.column
-> >where conditions;
+`select column1, colum2,… from tableA LEFT JOIN tableB ON tableA.column = tableB.column where conditions;`
 > * RIGHT JOIN : 공통된 부분 + right 테이블 only 도 결합
-> >select column1, colum2,…
-> >from tableA
-> >RIGHT JOIN tableB
-> >ON tableA.column = tableB.column
-> >where conditions;
+`select column1, colum2,… from tableA RIGHT JOIN tableB ON tableA.column = tableB.column where conditions;`
 > * FULL OUTER JOIN : 테이블의 모든 부분이 결합 >> mysqul에서는 지원을 하지 않음으로 LEFT JOIN + UNION + RIGHT JOIN으로 사용할 수 있음.
->select column1, colum2,…
->from tableA
-> >LEFT JOIN tableB
-> >ON tableA.column = tableB.column
-> >UNION
-> >select column1, colum2,…
-> >from tableA
-> >RIGHT JOIN tableB
-> >ON tableA.column = tableB.column
+`select column1, colum2,… from tableA LEFT JOIN tableB ON tableA.column = tableB.column UNION select column1, colum2,… from tableA RIGHT JOIN tableB ON tableA.column = tableB.column`
 > * SELF JOIN : 열 데이터 여러 테이블에서 가져올 수 있음
-> >SELECT column1, column2,…
-> >FROM tableA, tableB,…
-> >WHERE conditions;
+`SELECT column1, column2,… FROM tableA, tableB,… WHERE conditions;`
 
 
 ***
