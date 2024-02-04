@@ -39,7 +39,13 @@
 # **UNION (수직 결합)**
 > * 여러 개의 SQL문을 합쳐서 하나의 SQL 문으로 만들어주는 방법 *(주의. 칼럼의 개수는 같아야 함)*
 > * UNION: 중복된 값을 제거하여 알려준다.
+> >select column1, column2… from test1
+> >UNION
+> >select column1, column2… from test1
 > * UNION ALL: 중복된 값도 모두 보여준다.
+> >select column1, column2… from test1
+> >UNION ALL
+> >select column1, column2… from test1
 
 # **JOIN (수평 결합)**
 > * 두 개 이상의 테이블을 결합하는 것
