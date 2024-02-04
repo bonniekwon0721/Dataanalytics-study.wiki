@@ -29,7 +29,7 @@
 > `revoke all on dbname.* from 'user'@'%';`
 
 ### 테이블 생성 - 항상 데이터베이스부터 만들고 들어간 후 시작
-> `create database 000 default character set utf8mb4;`
+> `create database zerobase default character set utf8mb4;`
 
 ### 테이블변경
 > * 이름변경 `alter table 000 rename xxxx;`
