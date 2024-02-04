@@ -50,6 +50,11 @@
 # **JOIN (수평 결합)**
 > * 두 개 이상의 테이블을 결합하는 것
 > * INNER JOIN : 테이블의 공통된 부분만 결합
+> >select column1, colum2,…
+> >from tableA
+> >INNER JOIN tableB
+> >ON tableA.column = tableB.column
+> >where conditions;
 > * FULL OUTER JOIN : 테이블의 모든 부분이 결합 >> mysqul에서는 지원을 하지 않음으로 LEFT JOIN + UNION + RIGHT JOIN으로 사용할 수 있음.
 > * LEFT JOIN : 공통된 부분 + left 테이블 only 도 결합
 > * RIGHT JOIN : 공통된 부분 + right 테이블 only 도 결합
