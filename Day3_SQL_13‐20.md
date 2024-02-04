@@ -476,3 +476,9 @@ df.head()`
 `import pandas as pd
 df = pd. read _csv ('filename.csv', encoding='euc-kr')
 df. head ()`
+
+***
+아무래도 파이썬 부분은 복습을 빡세게 해야할듯
+
+***
+Studid from 제로베이스 데이터 분석 스쿨
