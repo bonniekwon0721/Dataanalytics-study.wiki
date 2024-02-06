@@ -52,4 +52,4 @@
 
 ***
 
-_Studid from 제로베이스 데이터 분석 스쿨_
+_Studied from 제로베이스 데이터 분석 스쿨_
