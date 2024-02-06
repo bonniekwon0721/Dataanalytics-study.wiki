@@ -4,7 +4,7 @@
 
 ---
 
-Primary Key (기본 키)
+# Primary Key (기본 키)
 
 - 테이블의 각 레코드를 식별
 - 중복되지 않은 고유값을 포함
@@ -13,15 +13,15 @@ Primary Key (기본 키)
 
 문법 `CREATE TABLE tablename  ( column1 datatype NOT NULL, column2 datatype NOT NULL, ... **CONSTRAINT** constraint_name **PRIMARY KEY** (column1, column2, …) );`
 
-Primary Key 삭제 
+# Primary Key 삭제 
 
 `ALTER TABLE tablename DROP PRIMARY KEY;`
 
-Primary Key 추가
+# Primary Key 추가
 
 `ALTER TABLE tablename ADD PRIMARY KEY (column1, column2, …);`
 
-Foreign Key (외래키)
+# Foreign Key (외래키)
 
 한 테이블을 다른 테이블과 연결해주는 역할이며, 참조되는 테이블의 항목은 그 테이블의 기본키 (혹은 단일 값)
 
@@ -58,22 +58,27 @@ PRIMARY KEY (column1, column2, ...),
 FOREIGN KEY (column3, column4, ...) REFERENCES REF_tablename (REF_column)
 );`
 
-FOREIGN KEY 삭제 문법
+# FOREIGN KEY 삭제 문법
 
 `ALTER TABLE tablename`
 
 `DROP FOREIGN KEY FK_constraint;`
 
-FOREIGN KEY 확인 법
+# FOREIGN KEY 확인 법
 
 `Show create table orders;`
 
-자동 생성된 CONSTRAINT를 확인하는 방법
+# 자동 생성된 CONSTRAINT를 확인하는 방법
 
 `SHOW CREATE TABLE tablename;`
 
-TABLE 이 생성된 이후에도 Alter Table을 통해 Foreign Key 를 지정할 수 있다.
+# TABLE 이 생성된 이후에도 Alter Table을 통해 Foreign Key 를 지정할 수 있다.
 
 `ALTER TABLE tablename`
 
 `ADD FOREIGN KEY (column) REFERENCE REF_tablename (REF_column);`
+
+
+
+***
+_Studid from 제로베이스 데이터 분석 스쿨_
