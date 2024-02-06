@@ -81,4 +81,4 @@ FOREIGN KEY (column3, column4, ...) REFERENCES REF_tablename (REF_column)
 
 
 ***
-_Studid from 제로베이스 데이터 분석 스쿨_
+_Studied from 제로베이스 데이터 분석 스쿨_
