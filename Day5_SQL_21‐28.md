@@ -147,4 +147,4 @@ LAST | 마지막 결과값을 리턴하는 함수
 <p><code>ORDER BY column_names;</code></p>
 <hr>
 <p><em>Studied from 제로베이스 데이터 분석 스쿨</em></p>
-<!-- notionvc: f36fd6ed-ceec-47c1-b08d-2472a8c26632 -->> 
+<!-- notionvc: f36fd6ed-ceec-47c1-b08d-2472a8c26632 -->
