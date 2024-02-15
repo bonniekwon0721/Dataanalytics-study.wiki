@@ -1,1 +1,1 @@
-Welcome to the Dataanalysis wiki!
+Welcome to the Data analytics wiki!
