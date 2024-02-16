@@ -37,7 +37,7 @@
 - `git remote add <remote_repo_name> <remote_repo_url>`
 - `git remote add origin <remote_repo_url>`
 
-### Remote 저장소 주소 수정 😊☺️🤩
+### Remote 저장소 주소 수정 😊☺️🤩 (만들고자 하는 폴더의 Mother 폴더에서 실행)
 
 - `git remote **set-url** <remote_repo_name> <remote_repo_new_url>`
 - `git remote **set-url** origin <remote_repo_new_url>`
