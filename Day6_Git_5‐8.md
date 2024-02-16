@@ -163,7 +163,7 @@
 ## Branch 만들고 지우기
 
 - `git checkout -b <branch_name>` : 이렇게 하면 간단히 브랜치 만들고 바로 그 브랜치로 이동할 수도 있다. 😍😍😍
-- `git push origin <branch_name>`: 해당 브랜치를 Remote 에다가 배포할 수 있다.
+- `git push origin <branch_name>`: 해당 브랜치를 Remote 에다가 배포할 수 있다.**(`git push` 로 “`origin <branch_name>`” 생략 가능)**
 - `git branch -a` : 브랜치 전체목록 보기
 - `git branch —-delete <branch_name>` : 해당 브랜치를 바로 삭제할 수 있다. >> 내가 브랜치 안에 있으면 해당 브랜치를 삭제할 수 없다. (단, 브랜치에 내용이 있어야 해당 구문 사용 가능 / 로컬에서만 삭제됨)
 - `git checkout main` : main 브랜치로 이동 🍎🍊🍋
