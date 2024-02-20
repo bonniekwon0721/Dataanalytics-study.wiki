@@ -3,48 +3,63 @@
 ### **데이터 전처리 및 필터링**
 
 - **데이터의 시간 정보 처리 및 변환**:
+    - **`ep_one['ct'] = pd.to_datetime(ep_one['ct'])`** 및 **`video['ct'] = pd.to_datetime(video['ct'])`** 코드는 'ct' 열의 데이터를 datetime 객체로 변환합니다. 이는 시간 관련 연산을 가능하게 하며, 데이터 필터링 및 정렬에 필수적입니다.
 - **특정 조건에 따른 데이터 필터링**:
+    - **`ep_one[ (ep_one.ct.diff(1) >=datetime.timedelta(minutes=20)) | (ep_one.ct.diff(1) <=datetime.timedelta(minutes=5)) ]`** 코드는 'ep_one' 데이터프레임에서 수집 간격이 5분 이하 또는 20분 이상인 데이터를 필터링합니다. 이는 데이터의 수집 주기가 일정하지 않은 구간을 식별하기 위해 사용됩니다.
 
 ### **데이터 집계 및 변환**
 
 - **각 에피소드의 시작 날짜 추출**:
+    - **`start_date = video.sort_values(['ct', 'videoname']).drop_duplicates('videoname')[['ct','videoname']]`** 코드는 각 비디오 에피소드의 첫 출현을 기반으로 시작 날짜를 결정합니다. 이는 에피소드별 첫 데이터 포인트를 사용하여 시작 날짜를 추출하기 위한 과정입니다.
 - **조회수 기반 정렬 및 싫어요/좋아요 비율 계산**:
+    - **`answer = video.loc[video['time'] == 21].sort_values(by=['videoname', 'ct']).drop_duplicates('videoname')`** 및 **`target['ratio'] =target['dislikecnt'] / target['likecnt']`** 코드는 특정 조건(예: 시간)에 맞는 데이터를 정렬하고, 비디오마다 싫어요와 좋아요의 비율을 계산합니다. 이는 데이터를 분석하여 인사이트를 도출하는 데 사용됩니다.
 
 ### **특정 시간 범위 내 데이터 분석**
 
 - **특정 시간대의 조회수 증가량 계산**:
+    - **`target = video.loc[(pd.to_datetime(video["ct"]) >= start) & (pd.to_datetime(video["ct"]) <= end)]`** 및 **`answer = target[['videoname','viewcnt']].groupby("videoname").agg(check)`** 코드는 주어진 시간 범위 내에서 각 에피소드별 조회수의 증가량을 계산합니다. 이는 특정 기간 동안의 조회수 변화를 분석하기 위해 사용됩니다.
 
 ### **중복 데이터 처리**
 
 - **중복 데이터 식별**:
+    - **`answer = video[video.index.isin(set(video.index) - set(video.drop_duplicates().index))]`** 코드는 데이터프레임 내에서 중복된 데이터를 식별합니다. 이는 데이터의 정확성을 보장하기 위해 중복을 제거하거나 중복 데이터를 분석하는 데 사용됩니다.
 
 # 🎯 Q21~Q40
 
 ### 데이터 집계 및 정렬
 
 - **국가별 골 득점수 상위 5개 국가**:
+    - `result = df.groupby('Country', as_index=False)['Goals'].sum().sort_values(by=['Goals'],ascending=False).head()` 코드는 각 국가별로 골 득점수의 합을 계산하고, 상위 5개 국가를 내림차순으로 정렬하여 출력합니다.
 - **골득점을 한 선수가 가장 많은 나라 상위 5개**:
+    - `result = df.groupby('Country').size().sort_values(ascending=False).head(5)` 코드는 각 국가별 골을 득점한 선수의 수를 계산하여, 상위 5개 국가를 내림차순으로 정렬하여 출력합니다.
 
 ### 데이터 필터링 및 변환
 
 - **년도 표기가 4자리 숫자로 안된 케이스 식별**:
+    - `df['yearLst'] = df.Years.str.split('-')`와 같은 코드를 사용하여 년도 형식이 잘못된 데이터를 식별합니다.
 - **대여일자별 데이터 수 및 최대값 출력**:
+    - `result = df['대여일자'].value_counts().sort_index().to_frame()` 코드는 대여일자별 데이터 수를 계산하고, 가장 많은 데이터가 있는 날짜를 출력합니다.
 
 ### 요일별, 시간대별 데이터 분석
 
 - **요일별 이용 횟수 집계**:
+    - `df['day_name'] = df['대여일자'].dt.day_name()` 코드는 날짜를 요일로 변환하고, 요일별 이용 횟수를 집계합니다.
 - **요일별 가장 많이 이용한 대여소 식별**:
+    - `result = df.groupby(['day_name','대여소번호']).size().to_frame('size')` 코드를 사용하여 요일별로 가장 많이 이용한 대여소를 식별합니다.
 
 ### 연령대별 분석
 
 - **나이대별 대여구분 코드 비율 계산**:
+    - `daily = df[df.대여구분코드.isin(['일일권','일일권(비회원)'])]` 코드는 나이대별로 일일권 사용 비율을 계산합니다.
 - **나이대별 이동거리 평균 계산**:
+    - `result = df[['연령대코드','이동거리']].groupby(['연령대코드']).mean()` 코드는 나이대별 이동거리의 평균을 계산합니다.
 
 ### 특정 조건에 맞는 데이터 추출 및 분석
 
 - **이동거리 평균 이상의 데이터 추출 및 표준편차 계산**:
+    - `result =df[df.이동거리 >= df.이동거리.mean()].이동거리.std()` 코드는 이동거리가 평균 이상인 데이터를 추출하고, 이동거리의 표준편차를 계산합니다.
 - **성별에 따른 이동거리 평균 계산**:
-
+    - `df['sex'] = df['성별'].map(lambda x: '남' if x in ['M', 'm'] else '여')` 코드는 남성과 여성의 이동거리 평균을 계산합니다.
 # 🎯 Q41~Q60
 
 ### 데이터 필터링 및 평균 계산
