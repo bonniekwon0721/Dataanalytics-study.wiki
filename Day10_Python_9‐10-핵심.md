@@ -263,30 +263,109 @@ fourth_humidity = df[df['Temperature'] >= df['Temperature'].mean()].sort_values(
 ### 데이터 처리 및 분석 요약
 
 1. **기온 및 강수량 비교**
-1. **고객 이탈 분석**
-1. **통계 분석**
-1. **상관관계 및 중요도 분석**
-1. **건강 데이터 분석**
-1. **연령대별 분석**
+    - 여름철 이화동과 수영동 기온 비교(Q81), 최대 강수량 시간대 비교(Q82).
+        
+        ```python
+        # Q81
+        summer = df.loc[df.time.dt.month.isin([6,7,8])]
+        answer = len(summer.loc[summer['이화동기온'] > summer['수영동기온']])
+        # Q82
+        answer1 = df.loc[df['이화동강수']==df['이화동강수'].max()].time.values
+        answer2 = df.loc[df['수영동강수']==df['수영동강수'].max()].time.values
+        
+        ```
+        
+2. **고객 이탈 분석**
+    - 남성 이탈이 가장 많은 국가 및 이탈 인원(Q83), 카드 소유 및 활성 멤버의 평균 나이(Q84).
+        
+        ```python
+        # Q83
+        answer = df.loc[df.Gender=='Male'].groupby(['Geography'])['Exited'].sum().sort_values(ascending=False).head(1)
+        # Q84
+        answer = df.loc[(df.HasCrCard==1) & (df.IsActiveMember==1)].Age.mean()
+        
+        ```
+        
+3. **통계 분석**
+    - 연간 보험료의 상위 및 하위 10% 값 차이(Q88), 성별 및 차량 연령에 따른 평균 연간 보험료(Q89).
+        
+        ```python
+        # Q88
+        answer = df[(df['Vehicle_Age']=='> 2 Years') & (df['Annual_Premium'] >= df['Annual_Premium'].median())]['Vintage'].mean()
+        # Q89
+        meandf = df.groupby(['Gender','Vehicle_Age'],as_index = False)['Annual_Premium'].mean()
+        
+        ```
+        
+4. **상관관계 및 중요도 분석**
+    - 랜덤 포레스트를 통한 변수 중요도(Q96), 품질 등급별 상관관계 분석(Q91).
+        
+        ```python
+        # Q96
+        ml = RandomForestRegressor()
+        ml.fit(x,y)
+        result=pd.DataFrame({'importance':ml.feature_importances_}, x.columns).sort_values('importance',ascending=False)
+        # Q91
+        cordf = df.loc[df['price_range']==3].corr().unstack().sort_values(ascending=False)
+        
+        ```
+        
+5. **건강 데이터 분석**
+    - 비만도 분석 및 남녀 비율(Q87), 혈압차 분석(Q86).
+        
+        ```python
+        # Q87
+        df['비만']=df['허리둘레']/df['신장(5Cm단위)']
+        data = df.loc[df['비만']>=0.58].성별코드.value_counts()
+        # Q86
+        df['혈압차'] =df['수축기혈압'] -df['이완기혈압']
+        
+        ```
+        
+6. **연령대별 분석**
+    - 연령대별 Na_to_K값의 평균(Q98), 연령대 코드별 혈압차의 분산 분석(Q86).
 
 # **🎯 Q101~Q114**
 
 ### 데이터 분석 및 처리
 
 - **평균 계산 및 비교**
+    - **Q101:** `df.loc[df.model.isin(df.model.value_counts().index[:3])].groupby('model')['price'].mean()`
+        - 상위 3개 모델의 `price` 평균을 계산합니다.
+    - **Q104:** `round(df[df.Tm =='TOR'].Age.mean(),4)`
+        - TOR 팀의 평균 나이를 소수점 네 번째 자리까지 반올림합니다.
+    - **Q107 & Q108:** `df.groupby('Pos')['PTS'].mean()`
+        - 각 포지션별로 경기당 평균 득점수의 평균을 구합니다.
+    - **Q110:** `df[(df.Tm =='MIA') & (df.Pos.isin(['C','PF']))].MP.mean()`
+        - MIA 팀에서 C 또는 PF 포지션을 가진 선수의 MP 평균을 구합니다.
+    - **Q111:** `df[df.G >= df.G.mean()*1.5]['3P'].mean()`
+        - G의 평균값의 1.5배 이상인 데이터들의 3P 평균을 구합니다.
 - **가장 많이 등장하는 값 탐색**
+    - **Q105:** `df[df.Age==df.Age.min()].Pos.value_counts().index[0]`
+        - 최소 나이를 가진 선수들 중 가장 많이 등장하는 포지션을 찾습니다.
+    - **Q106:** `df['Player'].str.split().str[0].str.lower().value_counts().index[0]`
+        - 선수 이름에서 가장 많이 등장하는 첫 번째 이름을 탐색합니다.
 
 ### 그룹화 및 집계
 
 - **그룹별 평균 계산**
+    - **Q109:** `df.sort_values(['Tm','G']).groupby('Tm').tail(1).G.mean()`
+        - 각 팀별로 가장 높은 G 값을 가진 선수들의 평균 G 값을 구합니다.
+    - **Q114:** `df.groupby('Pos')['MP'].mean()`
+        - 각 포지션별로 MP의 평균을 계산합니다.
 
 ### 특정 조건 매칭 및 변환
 
 - **날짜 및 문자열 처리**
+    - **Q103:** `df.groupby(df['Date'].dt.strftime('%Y-%m')).mean()`
+        - 날짜를 연도와 월로 포맷하여 그룹화한 후 평균을 계산합니다.
 
 ### 조건부 로직 적용
 
 - **평균 이상/이하 분류 및 비교**
+    - **Q112:** `df[df.Age >= df.Age.mean()].G.mean() - df[df.Age < df.Age.mean()].G.mean()`
+        - 나이가 평균 이상인 그룹과 평균 미만인 그룹 간의 G 값 평균 차이를 계산합니다.
+
 
 ---
 
