@@ -210,3 +210,6 @@
 </li>
 </ul>
 <!-- notionvc: ad7f0135-d8a4-497c-b016-d8940055a45b -->
+---
+
+*Studied from 제로베이스 데이터 스쿨*
