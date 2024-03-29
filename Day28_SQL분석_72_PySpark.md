@@ -340,7 +340,6 @@ sql1 = spark.sql(query)
 sql1.explain()
 ```
 
-![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/69585728-bb17-48f2-8114-95c685df0560/95528bb3-e788-4201-9e33-429b466d3566/Untitled.png)
 
 **쿼리 작성법2: DataFrame API**
 
